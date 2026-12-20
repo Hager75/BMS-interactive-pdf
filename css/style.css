@@ -88,7 +88,7 @@ b {
 }
 
 .landing-page .start-btn {
-    width: 13rem;
+    width: 20dvh;
     max-width: 12%;
     cursor: pointer;
 }
@@ -501,7 +501,7 @@ b {
 }
 
 .qr-code-container{
-    max-width: 30dvh;
+    max-width: clamp(200px, calc(26dvh + 3dvw), 500px);
     margin-left: auto;
     padding: 1rem;
 }
@@ -568,6 +568,9 @@ b {
     .preparation__img2 {
         width: 120dvh;
 
+    }
+    .landing-page__time {
+        margin-bottom: 0% !important;
     }
 }
 
