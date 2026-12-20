@@ -17,15 +17,24 @@
     scrollbar-color: #fff transparent;
 }
 
+img {
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+
 
 html,
 body {
-    overflow-x: hidden;
+    overflow: hidden;
     font-family: var(--font-regular);
     scroll-behavior: smooth;
     height: 100dvh;
     width: 100%;
     position: relative;
+    user-select: none;
+    -webkit-user-select: none;
+
 }
 
 .text-bold,
@@ -52,9 +61,8 @@ b {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 0.8rem 0 1rem;
+    padding: 0rem 0 1rem 0.8rem;
     position: relative;
-
 }
 
 .landing-page .header {
@@ -64,7 +72,7 @@ b {
 }
 
 .landing-page .top-logo {
-    max-width: 28dvh;
+    max-width: 18dvh;
 }
 
 .landing-page__main {
@@ -79,13 +87,8 @@ b {
     max-width: 60dvh;
 }
 
-.landing-page .bottom-logo {
-    width: 12rem;
-    max-width: 17%;
-}
-
 .landing-page .start-btn {
-    width: 9rem;
+    width: 13rem;
     max-width: 12%;
     cursor: pointer;
 }
@@ -94,7 +97,6 @@ b {
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
-    top: 1.5dvh;
 }
 
 /* home page  */
@@ -111,8 +113,7 @@ b {
 
 
 .home .header__logo {
-    max-width: 28dvh;
-
+    max-width: 16.5dvh;
 }
 
 .header__nav ul {
@@ -185,11 +186,6 @@ b {
     /* background: #f8b413; */
 }
 
-.home .bottom-logo {
-    width: 12rem;
-    max-width: 17%;
-    left: 1.5rem;
-}
 
 .home__prev,
 .home__next {
@@ -232,7 +228,7 @@ b {
     background-size: cover;
     width: 100%;
     height: 100dvh;
-    padding: 0 0.8rem 1rem 0.8rem;
+    padding: 0 0.8rem;
     display: none;
     flex-direction: column;
     justify-content: space-between;
@@ -244,6 +240,10 @@ b {
     flex: 0 0 auto;
     height: 12%;
     max-height: 15dvh;
+}
+
+.footer .logo-bottom, .popup__footer .logo-bottom {
+    max-height: 100% !important;
 }
 
 
@@ -264,7 +264,7 @@ b {
 .dose__mainImg {
     display: flex;
     flex: 1;
-    max-height: 68dvh;
+    max-height: 52dvh;
 }
 
 .note-txt {
@@ -276,9 +276,9 @@ b {
 
 .footer .logo,
 .popup__footer .logo {
-    width: 12%;
-    max-width: 25dvh;
-    flex: 0 0 auto;
+    /* width: 12%; */
+    /* max-width: 25dvh; */
+    /* flex: 0 0 auto; */
 }
 
 
@@ -287,8 +287,9 @@ b {
     right: -1%;
     font-size: 0.5rem;
     bottom: 18dvh;
-    transform: rotate(270deg);
-    font-family: var(--font-regular);
+    transform: rotate(90deg);
+    font-family: var(--font-bold);
+    color: var(--dark-blue);
 }
 
 .code-white {
@@ -385,7 +386,7 @@ b {
     max-width: 100%;
 }
 
-.watch-btn {
+.watch-btn, .iv-btn {
     width: 16%;
     max-width: 25dvh;
     flex: 0 0 auto;
@@ -395,20 +396,26 @@ b {
     display: none;
 }
 
-.watch-btn__active {
+
+.watch-btn__active, .iv-btn {
     cursor: pointer;
 }
 
-.shared-popup {
+.shared-popup, .iv-container {
     width: 100%;
     height: 100dvh;
-    padding: 0 0 1rem 0.8rem;
+    padding: 0 0 0rem 0.8rem;
     display: none;
     flex-direction: column;
     justify-content: space-between;
     background: linear-gradient(to bottom left, #00243a, #02a6d2);
 }
 
+.iv__content{
+    max-width: 135dvh;
+    align-self: center;
+    width: 100%;
+}
 .popup__video {
     width: 120dvh;
     max-width: 100%;
@@ -423,10 +430,18 @@ b {
     flex: 1 1 auto;
 }
 
-.admin-p1 {
+/* .admin-p1 {
     max-height: 70dvh;
     max-width: 100%;
     margin: 0 auto;
+    align-items: center;
+} */
+
+.admin__p1-img {
+    width: 150dvh;
+    max-width: 100%;
+    margin: 0 auto;
+    align-items: center;
 }
 
 .admin__p2-img {
@@ -435,7 +450,7 @@ b {
     margin: 0 auto;
 }
 
-.admin__p2 {
+.admin__p2, .admin-p1 {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -477,7 +492,7 @@ b {
     display: none;
     flex-direction: column;
     justify-content: space-between;
-    padding: 0.8rem 0 1rem;
+    padding: 0 0 1rem;
 }
 
 .api__bottom-logo {
@@ -485,14 +500,18 @@ b {
     max-width: 18%;
 }
 
+.qr-code-container{
+    max-width: 30dvh;
+    margin-left: auto;
+    padding: 1rem;
+}
+
 .api .header__nav ul li {
     width: 5dvh;
 }
 
 .api .header__logo {
-    width: 35dvh;
-    max-width: 23%;
-    margin: 0 auto;
+    max-width: 15dvh;
 }
 
 .api__content,
@@ -735,3 +754,6 @@ b {
         line-height: 1;
     }
 }
+
+
+

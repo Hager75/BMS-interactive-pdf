@@ -14,6 +14,7 @@ const PREPARATION_BTNS = document.querySelectorAll(".nav__preparation");
 const ADMIN_BTNS = document.querySelectorAll(".nav__administration");
 const STORAGE_BTNS = document.querySelectorAll(".nav__storage");
 const WATCH_VIDEO_BTN = document.querySelector(".watch-btn__active");
+const IV_BTN = document.querySelector(".iv-btn");
 const LAYOUT_NAV = document.querySelector(".layout__main-nav");
 const IMG_PATH = "./images/";
 const VIDEO_PATH = "./videos/"
@@ -46,11 +47,13 @@ const VIDEO_WRAPPER = document.getElementById("video");
 const VIDEO_SRC = video.querySelector("source");
 const PAGES = [LANDING_PAGE, LAYOUT_PAGE, HOME_PAGE];
 const CLOSE_BTN = document.querySelector(".close-btn");
+const CLOSE_BTN_IV = document.querySelector(".close-btn-iv");
 // const SLIDE_NUMBER =  document.querySelector(".slide__number");
 const NEXT_ACTIVE_BTN = document.querySelector(".layout__active-next-btn");
 const NEXT_DISABLED_BTN = document.querySelector(".layout__disabled-next-btn");
 const STORAGE_FIRST_SLIDE_IMG = document.querySelector(".storage__title1");
 const STORAGE_SECOND_SLIDE_IMG = document.querySelector(".storage__title2");
+const IV_CONTENT_CONTAINER = document.querySelector(".iv-container");
 
 let currentPage = 0;
 let loadedCount = 0;
@@ -175,11 +178,12 @@ const imageUrls = [
   `${IMG_PATH}prev-white-btn.svg`,
   `${IMG_PATH}next-white-btn.svg`,
   `${IMG_PATH}dose-header.svg`,
-  `${IMG_PATH}dose-img-fulll.svg`,
+  `${IMG_PATH}dose-img-full.svg`,
   `${IMG_PATH}pre-img-1.svg`,
   `${IMG_PATH}pre-img-2.svg`,
-  `${IMG_PATH}admin-p1-img.svg`,
-  `${IMG_PATH}admin-p2-img2.svg`,
+  `${IMG_PATH}Asset 26.png`,
+  `${IMG_PATH}Asset 27.png`,
+  `${IMG_PATH}Asset 18.svg`,
   `${IMG_PATH}storge-header.svg`,
   `${IMG_PATH}storage-img1.svg`,
   `${IMG_PATH}prev-blue-btn.svg`,

@@ -3,6 +3,11 @@ function toggleLoader(show) {
   show ? BODY.classList.remove("loaded") : BODY.classList.add("loaded");
 }
 
+
+function updateIvButtonVisibility() {
+  IV_BTN.style.display = currentPage === 1 ? "block" : "none";
+}
+
 function gotoNextPage() {
   if (currentPage < 6) {
     updateCurrentPage(-1, 1);
@@ -10,9 +15,7 @@ function gotoNextPage() {
   }
 }
 
-function gotoPrevPage() {
-  console.log(currentPage,"currentPage");
-  
+function gotoPrevPage() {  
   if (currentPage > 1) {
     updateCurrentPage(-1, -1);
     goToSelectedSection(SECTIONS_INFO[pageMapper[currentPage]]);
@@ -29,6 +32,7 @@ function startPdf() {
 function goToLandingPage() {
   LANDING_PAGE.style.display = "flex";
   LAYOUT_PAGE.style.display = "none";
+  HOME_PAGE.style.display = "none";
   INFO_LAYER.style.display = "none";
   // currentPage = 0;
   updateCurrentPage(0);
@@ -59,6 +63,7 @@ function closeVideo() {
 }
 
 function goToSelectedSection(sectionInfo) {
+  
   LAYOUT_CHOICE_IMG.src = sectionInfo.headerImg;
   LAYOUT_NAV.src = sectionInfo.navImg;
   closeVideo();
@@ -71,6 +76,7 @@ function goToSelectedSection(sectionInfo) {
   LAYOUT_HEADER_ADMIN_2_CONTAINER.style.display = "none";
   LAYOUT_HEADER_ADMIN_1_CONTAINER.style.display = "none";
   LAYOUT_HEADER_CONTAINER.style.display = "block";
+  IV_CONTENT_CONTAINER.style.display = "none";
   VIDEO_HEADER.classList.remove("header__logo--admin");
 
   if (sectionInfo.subSections && !sectionInfo.subSections[0].imgSrc) {
@@ -92,9 +98,7 @@ function goToSelectedSection(sectionInfo) {
   });
 }
 
-function showHidePage(hiddenPage = HOME_PAGE, shownPage = LAYOUT_PAGE) {
-  console.log(hiddenPage,shownPage);
-  
+function showHidePage(hiddenPage = HOME_PAGE, shownPage = LAYOUT_PAGE) {  
   hiddenPage.style.display = "none";
   shownPage.style.display = "flex";
   INFO_LAYER.style.display = "none";
@@ -117,7 +121,6 @@ DOSE_BTNS.forEach((btn) => {
     LAYOUT_PAGE.style.display = "flex";
     updateCurrentPage(1);
     goToSelectedSection(SECTIONS_INFO.dose);
-    // currentPage = 1;
   });
 });
 
@@ -126,7 +129,6 @@ PREPARATION_BTNS.forEach((btn) => {
     LAYOUT_PAGE.style.display = "flex";
     updateCurrentPage(2);
     goToSelectedSection(SECTIONS_INFO.preparation);
-    // currentPage = 2;
   });
 });
 
@@ -136,7 +138,6 @@ ADMIN_BTNS.forEach((btn) => {
       LAYOUT_PAGE.style.display = "flex";
       updateCurrentPage(3);
       goToSelectedSection(SECTIONS_INFO.admin);
-      // currentPage = 3;
     }
   });
 });
@@ -183,6 +184,7 @@ function updateCurrentPage(newPageNumber, pageDirection = 0) {
   // SLIDE_NUMBER.innerHTML = `${currentPage}${SLIDE_TEXT}`;
 
   updateNextBtnStatus();
+  updateIvButtonVisibility();
 }
 
 CLOSE_BTN.addEventListener("click", () => {
@@ -190,7 +192,19 @@ CLOSE_BTN.addEventListener("click", () => {
   closeVideo();
 });
 
+CLOSE_BTN_IV.addEventListener("click", () => {
+  LAYOUT_PAGE.style.display = "flex";
+IV_CONTENT_CONTAINER.style.display = "none";
+})
+
 WATCH_VIDEO_BTN.addEventListener("click", showVideoPage);
+
+IV_BTN.addEventListener("click", () => {
+  LAYOUT_PAGE.style.display = "none";
+  IV_CONTENT_CONTAINER.style.display = "flex";
+
+  // showInfoSection(IV_CONTENT_CONTAINER, INFO_CONTENT_CONTAINER);
+});
 
 INFO_BTNS.forEach((btn) => {
   btn.addEventListener("click", () => {
